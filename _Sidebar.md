@@ -7,4 +7,3 @@
 * [[Read data from the IMU]]
 * [[Check the current status of the state vector]]
 * [[Launch the NMPC node]]
-* [[Miscellaneous]]
