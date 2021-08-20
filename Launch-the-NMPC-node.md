@@ -1,9 +1,9 @@
-For launching the node of the NMPC together with a mocap use:
+To launch the node of the NMPC together with a mocap, use:
 ```console
 $ roslaunch crazyflie_controller acados_predictor.launch
 ```
 
-When launched, the NMPC node initially performs a take-off by means of a regulation. The regulation point is at position [0 0 0.4]^T and it can be changed in real-time though the GUI of the `rqt_reconfigure` as shown:
+When launched, the NMPC node initially performs a take-off through a regulation. The regulation point is at position (0,0,0.4)^T and it can be changed in real-time through the GUI of the `rqt_reconfigure` as shown:
 
 <img src="https://user-images.githubusercontent.com/50755258/71818985-d4153080-308a-11ea-99e1-6f8fa69267b6.png" alt="drawing" width="800"/>
 
