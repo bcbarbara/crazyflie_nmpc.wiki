@@ -1,9 +1,15 @@
+## Preliminaries 
+* Use the Crazyflie without the flow deck
+* Start the Crazyflie at position p=(0, 0, 0) w.r.t. the inertial frame 
+* Make sure that the right-hand coordinate system of the body frame is aligned with the right-hand coordinate system of the inertial frame. In other words, the _x_ you see written on the Crazyflie's frame should **always** be pointing in the same direction as the one in your inertial frame (MOCAP). Experience tells us that, when _x_ was pointing somewhere else, the drone just moves erratically or ends up in an early crash. This stack assumes that both frames are NWU.
+
+## Launching the node
 To launch the node of the NMPC together with a mocap, use:
 ```console
 $ roslaunch crazyflie_controller acados_predictor.launch
 ```
 
-When launched, the NMPC node initially performs a take-off through a regulation. The regulation point is at position (0,0,0.4)^T and it can be changed in real-time through the GUI of the `rqt_reconfigure` as shown:
+When launched, the NMPC node initially performs a take-off through a regulation. The regulation point is at p=(0, 0, 0.4) and it can be changed in real-time through the GUI of the `rqt_reconfigure` as shown:
 
 <img src="https://user-images.githubusercontent.com/50755258/71818985-d4153080-308a-11ea-99e1-6f8fa69267b6.png" alt="drawing" width="800"/>
 
