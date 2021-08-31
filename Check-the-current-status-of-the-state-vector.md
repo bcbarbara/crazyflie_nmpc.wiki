@@ -1,4 +1,4 @@
-The NMPC state vector is composed of 13 states consisting of:
+The state vector is composed of 13 states consisting of:
 * **position** expressed the inertial frame (x, y, z)
 * **quaternion** for attitude representation (qw, qx, qy, qz)
 * **linear velocity** expressed the body frame (vbz, vby, vbz)
