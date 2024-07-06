@@ -21,35 +21,38 @@ $ git clone https://github.com/bcbarbara/crazyflie_nmpc
 
 5. Initialize all submodules:
 ```console
-$ cd acados/
+$ cd ~/catkin_ws/src/crazyflie_nmpc/acados/
 $ git submodule update --init --recursive
 ```
 
 6. Build and install `acados`:
 ```console
-$ make -j4
+$ mkdir -p build
+$ cd build
+$ cmake -DACADOS_WITH_QPOASES=ON .. # add more optional arguments e.g. -DACADOS_WITH_OSQP=OFF/ON -DACADOS_INSTALL_DIR=<path_to_acados_installation_folder> above
+$ make install -j4
 ```
-> **Note** Set the appropriate `BLASFEO_TARGET` and `HPIPM_TARGET` via `<acados_root>/Makefile.local` file. For a list of supported targets, we refer to the [BLASFEO documentation](https://github.com/giaf/blasfeo/blob/master/README.md). It is also recommended to add the flag `ACADOS_WITH_QPOASES=1` to the `Makefile.local`.
 
-7. Install `acados` Python interface with Python 3.6 
+7. Install `acados` Python interface. 
+Recommended: Create a Python virtual environment using `venv`:
 ```console
+$ python3 -m venv env
+$ source env/bin/activate # source the environment
 $ cd ~/catkin_ws/src/crazyflie_nmpc/acados/interfaces/acados_template/
-$ pip3 install .
+$ pip3 install -e
 ```
 
-8. In order to be able to successfully render C code templates, you need to download the `t_renderer` binaries for your platform from [here](https://github.com/acados/tera_renderer/releases/) and place them in `<acados_root>/bin`.
-> **Note** Please strip the version and platform from the binaries (e.g. `t_renderer-v0.0.20 -> t_renderer`).
+8. Add the path to the compiled shared libraries `libacados.so`, `libblasfeo.so`, `libhpipm.so` to `LD_LIBRARY_PATH` (default path is <acados_root/lib>) by including these lines to your `.bashrc`/`.zshrc`:
 
-> **Note** Notice that you might need to make `t_renderer` executable. 
+```console
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:"<acados_root>/lib"
+export ACADOS_SOURCE_DIR="<acados_root>"
+```
 
-9. Run `export ACADOS_SOURCE_DIR=<acados_root>` such that the location of acados will be known to the Python package at run time.
-
-10. Additionally, you will have to make sure that the environment variable `LD_LIBRARY_PATH` contains the path to `libacados.so` (default path is `<acados_root/lib>`).
-
-11. Now you are able to generate the RTI instance tailored for the crazyflie NMPC in the `scripts` folder:
+9. Now you are able to generate the RTI instance tailored for the crazyflie NMPC in the `scripts` folder:
 ```console
 $ cd ~/catkin_ws/src/crazyflie_nmpc/crazyflie_controller/scripts/crazyflie_full_model/
 $ python3 generate_c_code.py
 ```
 
-12. Then use the `catkin build` command to compile your workspace.
+10. Then use the `catkin build` command to compile your workspace.
